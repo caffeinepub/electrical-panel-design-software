@@ -1,0 +1,24 @@
+{
+  "kind": "spec_vs_diff_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-13T08:42:14.276Z",
+  "summary": "Diff implements/updates a CAD command parser with tool-mode mappings (including LINE/RECTANGLE/CIRCLE/MOVE/COPY/ROTATE/DELETE and abbreviations like RO/CO) and adds/updates command bar keyboard handling for ESC, Enter, and command history navigation. CadWorkspace begins adding two-key sequence detection state and cursor coordinate state, but key shortcut handler and coordinate display logic are truncated, so full compliance with shortcut-sequence rules, command history UI, and cursor display/performance requirements cannot be confirmed from provided evidence.",
+  "missing_requirements": [],
+  "hallucinated_features": [
+    {
+      "description": "Added command support for SELECT/S and PAN/P in the command parser (tool modes not requested as part of the required command set).",
+      "reason": "REQ-60 requires the command bar support LINE, RECTANGLE, CIRCLE, MOVE, COPY, ROTATE, DELETE (and related behavior). SELECT and PAN commands are not included in the request.",
+      "evidence": [
+        "frontend/src/lib/cad/commandParser.ts"
+      ]
+    }
+  ],
+  "confidence": 0.62,
+  "changed_files": [
+    "frontend-file-summaries.txt",
+    "frontend/src/components/cad/CadCommandBar.tsx",
+    "frontend/src/components/cad/CadWorkspace.tsx",
+    "frontend/src/lib/cad/commandParser.ts",
+    "project_state.json"
+  ]
+}

@@ -1,0 +1,136 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "AutoCAD-style CAD command bar + keyboard shortcut alignment (frontend-only)",
+  "requirements": [
+    {
+      "id": "REQ-59",
+      "summary": "Align CAD workspace keyboard shortcuts to AutoCAD-style single-key tools (L/C/M) and two-key sequences (RO/CO) without interfering with command input typing.",
+      "acceptanceCriteria": [
+        "Pressing L sets the active tool mode to LINE.",
+        "Pressing C sets the active tool mode to CIRCLE (and does not activate COPY).",
+        "Pressing M sets the active tool mode to MOVE.",
+        "Typing the two-key sequence R then O (RO) within a short timeout sets the active tool mode to ROTATE.",
+        "Typing the two-key sequence C then O (CO) within a short timeout sets the active tool mode to COPY.",
+        "Shortcut handling does not trigger while the user is typing in the Command input field (so text entry is not disrupted)."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/cad/CadWorkspace.tsx",
+          "operation": "modify",
+          "description": "Update the global keydown handling to: (1) ignore key processing when the event target is an input/textarea or contenteditable element (so command typing is unaffected); (2) map L->line, C->circle, M->move; (3) implement two-key sequence detection with a short timeout for RO->rotate and CO->copy using refs/timers to avoid re-renders; (4) ensure C no longer maps to copy as a single-key shortcut; and (5) ensure existing tool shortcuts (e.g., V select, H pan) remain intact."
+        },
+        {
+          "path": "frontend/src/lib/cad/tools.ts",
+          "operation": "modify",
+          "description": "Confirm/standardize the ToolMode strings used by keyboard shortcuts (line, circle, move, rotate, copy) so CadWorkspace and the command parser consistently switch to valid modes."
+        }
+      ]
+    },
+    {
+      "id": "REQ-60",
+      "summary": "Ensure the command input bar reliably parses and submits the required command set to switch CAD tool mode, with English error messages.",
+      "acceptanceCriteria": [
+        "Entering LINE and pressing Enter activates LINE tool mode.",
+        "Entering RECTANGLE (and common abbreviations already supported) and pressing Enter activates RECTANGLE tool mode.",
+        "Entering CIRCLE and pressing Enter activates CIRCLE tool mode.",
+        "Entering MOVE and pressing Enter activates MOVE tool mode.",
+        "Entering COPY and pressing Enter activates COPY tool mode.",
+        "Entering ROTATE and pressing Enter activates ROTATE tool mode.",
+        "Entering DELETE and pressing Enter activates DELETE tool mode.",
+        "Any command parsing error is shown in English in the command bar UI."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/lib/cad/commandParser.ts",
+          "operation": "modify",
+          "description": "Validate and, if needed, adjust the command map to include exactly the required commands (LINE/RECTANGLE/CIRCLE/MOVE/COPY/ROTATE/DELETE) plus existing common abbreviations; ensure parsing is case-insensitive and returns English error messages."
+        },
+        {
+          "path": "frontend/src/components/cad/CadCommandBar.tsx",
+          "operation": "modify",
+          "description": "Ensure the Enter submit path always uses the command parser result to switch tool mode via onCommandSubmit, and that parser failures render an English error message in the command bar UI without switching modes."
+        }
+      ]
+    },
+    {
+      "id": "REQ-61",
+      "summary": "Preserve ESC-to-cancel behavior to reliably cancel in-progress operations and numeric LINE input without committing entities.",
+      "acceptanceCriteria": [
+        "When a draw/edit operation is in progress (e.g., preview while drawing a line/rectangle/circle or during move/copy), pressing ESC cancels the operation and no new entity is committed.",
+        "When LINE numeric input flow is active, pressing ESC clears the numeric input mode and cancels the in-progress line operation."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/cad/CadWorkspace.tsx",
+          "operation": "modify",
+          "description": "Harden ESC handling so it consistently cancels any active canvas operation via the canvas ref and resets LINE numeric flow state to idle, without committing entities; ensure ESC still works even when other non-input elements are focused."
+        },
+        {
+          "path": "frontend/src/components/cad/CadCommandBar.tsx",
+          "operation": "modify",
+          "description": "Confirm Escape in the command input clears command text and LINE numeric fields and invokes onClearLineInput to cancel any in-progress LINE operation; ensure this does not accidentally submit/execute commands."
+        }
+      ]
+    },
+    {
+      "id": "REQ-62",
+      "summary": "Preserve command history display and keyboard navigation for recalling prior commands without executing until Enter.",
+      "acceptanceCriteria": [
+        "Submitted commands are appended to history in uppercase.",
+        "The command bar shows a recent commands list (at least the last 5 entries).",
+        "ArrowUp recalls older commands; ArrowDown moves forward toward the most recent/blank entry.",
+        "History navigation updates only the command input value and does not execute a command until Enter is pressed."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/cad/CadCommandBar.tsx",
+          "operation": "modify",
+          "description": "Audit and adjust command history behavior to guarantee: commands are stored in uppercase; recent history list shows at least 5; ArrowUp/ArrowDown navigation only changes the input value (no execution) until Enter; and history index behavior is stable when new commands are added."
+        }
+      ]
+    },
+    {
+      "id": "REQ-63",
+      "summary": "Preserve live cursor coordinate display in world units under pan/zoom and snapping behavior.",
+      "acceptanceCriteria": [
+        "Cursor X/Y values update while moving the pointer over the canvas.",
+        "Displayed coordinates are in world units (mm) and remain correct after zooming and panning.",
+        "When snap-to-grid is enabled, the displayed coordinates reflect the snapped point used for operations."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/cad/CadCanvasKonva.tsx",
+          "operation": "modify",
+          "description": "Ensure cursor coordinate updates use the same world coordinate computation used by drawing operations (including viewport pan/zoom transforms and snap-to-grid) when calling onCursorWorldPointChange."
+        },
+        {
+          "path": "frontend/src/components/cad/CadCommandBar.tsx",
+          "operation": "modify",
+          "description": "Confirm the command bar’s cursor coordinate display renders the provided world coordinates in mm with stable formatting and continues to reflect snapped points when snapping is enabled."
+        }
+      ]
+    },
+    {
+      "id": "REQ-64",
+      "summary": "Maintain professional industrial UI styling and smooth performance by reducing unnecessary re-renders during pointer move and shortcut detection.",
+      "acceptanceCriteria": [
+        "Pointer-move updates (cursor coordinates) do not cause visible UI lag while drawing or panning.",
+        "Keyboard shortcut detection (including RO/CO sequences) does not introduce input latency in the Command field or canvas interactions.",
+        "All user-facing labels/messages related to the command bar remain in English and match the existing dark industrial styling."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/cad/CadWorkspace.tsx",
+          "operation": "modify",
+          "description": "Optimize pointer-move coordinate propagation by throttling/RAF-batching cursorWorldPoint state updates (instead of updating React state on every mousemove) to reduce re-render pressure while preserving correct displayed coordinates."
+        },
+        {
+          "path": "frontend/src/components/cad/CadCommandBar.tsx",
+          "operation": "modify",
+          "description": "Ensure command bar UI remains dark industrial and English-only, and that cursor coordinate rendering and history rendering do not cause input lag (e.g., keep updates lightweight and avoid expensive recalculations on each keystroke)."
+        }
+      ]
+    }
+  ]
+}

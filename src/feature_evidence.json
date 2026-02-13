@@ -1,0 +1,122 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-update-cad-workspace-keyboard-shortcut-handling-to-match-the-requested-autocad-style-shortcuts-without-conflicting-with-existing-tool-shortcuts-l-activates-line-c-activates-circle-m-activates-move-ro-activates-rotate-and-co-activates-copy",
+      "featureTitle": "Update CAD workspace keyboard shortcut handling to match the requested AutoCAD-style shortcuts without conflicting with existing tool shortcuts: L activates LINE, C activates CIRCLE, M activates MOVE, RO activates ROTATE, and CO activates COPY.",
+      "files": [
+        "frontend/src/components/cad/CadWorkspace.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-59"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-ensure-the-bottom-command-input-bar-supports-the-full-required-command-set-line-rectangle-circle-move-copy-rotate-delete-and-that-each-command-reliably-switches-the-cad-tool-mode-when-submitted",
+      "featureTitle": "Ensure the bottom command input bar supports the full required command set (LINE, RECTANGLE, CIRCLE, MOVE, COPY, ROTATE, DELETE) and that each command reliably switches the CAD tool mode when submitted.",
+      "files": [
+        "frontend/src/components/cad/CadCommandBar.tsx",
+        "frontend/src/lib/cad/commandParser.ts"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-60"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-preserve-and-validate-esc-to-cancel-behavior-across-the-cad-workspace-so-that-pressing-esc-cancels-the-current-active-drawing-edit-operation-and-returns-to-an-idle-state-without-modifying-entities",
+      "featureTitle": "Preserve and validate ESC-to-cancel behavior across the CAD workspace so that pressing ESC cancels the current active drawing/edit operation and returns to an idle state without modifying entities.",
+      "files": [
+        "frontend/src/components/cad/CadCommandBar.tsx",
+        "frontend/src/components/cad/CadWorkspace.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-61"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-preserve-and-validate-command-history-in-the-command-bar-including-a-visible-recent-history-list-and-keyboard-navigation-to-recall-previous-commands",
+      "featureTitle": "Preserve and validate Command History in the command bar, including a visible recent history list and keyboard navigation to recall previous commands.",
+      "files": [
+        "frontend/src/components/cad/CadCommandBar.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-62"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-preserve-and-validate-dynamic-cursor-coordinate-display-in-the-cad-workspace-that-updates-live-as-the-user-moves-over-the-canvas-and-reflects-world-coordinates-under-current-pan-zoom-and-snapping-when-enabled",
+      "featureTitle": "Preserve and validate dynamic cursor coordinate display in the CAD workspace that updates live as the user moves over the canvas and reflects world coordinates under current pan/zoom (and snapping when enabled).",
+      "files": [
+        "frontend/src/components/cad/CadCommandBar.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-63"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-ensure-the-autocad-style-command-bar-and-shortcut-interactions-maintain-a-professional-industrial-ui-and-smooth-performance-avoiding-unnecessary-re-renders-during-pointer-move-and-keyboard-input",
+      "featureTitle": "Ensure the AutoCAD-style command bar and shortcut interactions maintain a professional industrial UI and smooth performance, avoiding unnecessary re-renders during pointer move and keyboard input.",
+      "files": [
+        "frontend/src/components/cad/CadCommandBar.tsx",
+        "frontend/src/components/cad/CadWorkspace.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-64"
+      ],
+      "confidence": "high"
+    }
+  ]
+}

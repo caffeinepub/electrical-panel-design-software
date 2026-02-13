@@ -1,0 +1,102 @@
+{
+  "kind": "coverage_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-13T08:42:14.283Z",
+  "sources": {
+    "buildRequest": true,
+    "implementationPlan": true
+  },
+  "requirements": {
+    "total": 6,
+    "implemented": 6,
+    "items": [
+      {
+        "id": "REQ-59",
+        "summary": "Update CAD workspace keyboard shortcut handling to match the requested AutoCAD-style shortcuts without conflicting with existing tool shortcuts: L activates LINE, C activates CIRCLE, M activates MOVE, RO activates ROTATE, and CO activates COPY.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/components/cad/CadWorkspace.tsx",
+          "frontend/src/lib/cad/tools.ts"
+        ],
+        "matchedFiles": [
+          "frontend/src/components/cad/CadWorkspace.tsx"
+        ]
+      },
+      {
+        "id": "REQ-60",
+        "summary": "Ensure the bottom command input bar supports the full required command set (LINE, RECTANGLE, CIRCLE, MOVE, COPY, ROTATE, DELETE) and that each command reliably switches the CAD tool mode when submitted.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/lib/cad/commandParser.ts",
+          "frontend/src/components/cad/CadCommandBar.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/lib/cad/commandParser.ts",
+          "frontend/src/components/cad/CadCommandBar.tsx"
+        ]
+      },
+      {
+        "id": "REQ-61",
+        "summary": "Preserve and validate ESC-to-cancel behavior across the CAD workspace so that pressing ESC cancels the current active drawing/edit operation and returns to an idle state without modifying entities.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/components/cad/CadWorkspace.tsx",
+          "frontend/src/components/cad/CadCommandBar.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/components/cad/CadWorkspace.tsx",
+          "frontend/src/components/cad/CadCommandBar.tsx"
+        ]
+      },
+      {
+        "id": "REQ-62",
+        "summary": "Preserve and validate Command History in the command bar, including a visible recent history list and keyboard navigation to recall previous commands.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/components/cad/CadCommandBar.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/components/cad/CadCommandBar.tsx"
+        ]
+      },
+      {
+        "id": "REQ-63",
+        "summary": "Preserve and validate dynamic cursor coordinate display in the CAD workspace that updates live as the user moves over the canvas and reflects world coordinates under current pan/zoom (and snapping when enabled).",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/components/cad/CadCanvasKonva.tsx",
+          "frontend/src/components/cad/CadCommandBar.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/components/cad/CadCommandBar.tsx"
+        ]
+      },
+      {
+        "id": "REQ-64",
+        "summary": "Ensure the AutoCAD-style command bar and shortcut interactions maintain a professional industrial UI and smooth performance, avoiding unnecessary re-renders during pointer move and keyboard input.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/components/cad/CadWorkspace.tsx",
+          "frontend/src/components/cad/CadCommandBar.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/components/cad/CadWorkspace.tsx",
+          "frontend/src/components/cad/CadCommandBar.tsx"
+        ]
+      }
+    ]
+  },
+  "changedFiles": [
+    "build-request.json",
+    "feature_evidence.json",
+    "frontend-file-summaries.txt",
+    "frontend-implementation-plan.json",
+    "frontend/src/components/cad/CadCommandBar.tsx",
+    "frontend/src/components/cad/CadWorkspace.tsx",
+    "frontend/src/lib/cad/commandParser.ts",
+    "project_state.json",
+    "scratch/component-selection.json",
+    "spec.md",
+    "spec_vs_diff_report.json"
+  ]
+}

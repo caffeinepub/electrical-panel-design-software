@@ -1,0 +1,795 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 19,
+  "summary": "Build a scalable, professional Electrical Panel Design Software branded for Madhavi Electrical Solutions, including project management, calculations, quotations/PDF exports, and an AutoCAD-like 2D drawing workspace (React + Konva.js) with CAD tools, layers, snapping, measurements, and DXF/PDF export.",
+  "architectural_notes": [
+    "Tech stack: React frontend, Node.js backend, MongoDB database.",
+    "Authentication includes admin and staff roles.",
+    "UI layout direction: AutoCAD-inspired engineering dashboard with left sidebar navigation, central panel preview/drag-drop canvas, right-side properties inspector, and bottom calculations/results panel; dark grey base with orange/blue accents.",
+    "Android app stack: Kotlin + Firebase database + Material Design UI (Material UI).",
+    "Support branded document generation: quotations/PDF exports must include company name, optional logo, GST breakdown, and watermark suitable for printing.",
+    "Add an AutoCAD-like 2D drawing module built with React + Konva.js (canvas tools, snapping, layers, zoom/pan, export).",
+    "Extend CAD workspace interactions beyond tool buttons to include an AutoCAD-style command workflow: command bar + history, ESC cancel, keyboard shortcuts, live cursor world coordinates, and numeric distance/angle input for precise geometry creation.",
+    "Add AutoCAD-style command aliases/keyboard shortcuts to switch active CAD tool modes (e.g., L, C, M, RO, CO) alongside Command Bar input."
+  ],
+  "known_issues": [],
+  "isFixRequest": false,
+  "existing_features": [
+    {
+      "id": "feature-scaffold-the-app-using-the-provided-react-typescript-motoko-template-and-create-the-base-navigation-structure-for-an-electrical-panel-design-software-including-pages-for-login-projects-list-project-editor-and-admin-user-management-all-user-facing-text-must-be-in-english",
+      "title": "Scaffold the app using the provided React (TypeScript) + Motoko template and create the base navigation structure for an Electrical Panel Design Software, including pages for Login, Projects (list), Project Editor, and Admin (user management). All user-facing text must be in English.",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-authentication-using-internet-identity-and-add-role-based-access-control-with-two-roles-admin-and-staff-admins-can-access-admin-user-management-and-all-projects-staff-can-access-projects-and-project-editor-only",
+      "title": "Implement authentication using Internet Identity and add role-based access control with two roles: admin and staff. Admins can access Admin (user management) and all projects; staff can access Projects and Project Editor only.",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-the-projects-ui-create-new-project-list-existing-projects-open-a-project-and-save-changes-project-creation-must-include-a-project-name-and-allow-panel-size-input-height-width-depth",
+      "title": "Implement the Projects UI: create new project, list existing projects, open a project, and save changes. Project creation must include a project name and allow panel size input (height, width, depth).",
+      "reqIds": [
+        "REQ-4"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-build-a-component-library-for-mccb-mcb-contactor-relay-and-busbar-with-editable-properties-needed-for-calculations-and-costing-at-minimum-name-type-rating-amps-where-applicable-quantity-and-unit-cost-components-can-be-added-to-a-project-and-appear-in-a-components-palette",
+      "title": "Build a component library for MCCB, MCB, Contactor, Relay, and Busbar with editable properties needed for calculations and costing (at minimum: name/type, rating/amps where applicable, quantity, and unit cost). Components can be added to a project and appear in a components palette.",
+      "reqIds": [
+        "REQ-5"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-a-drag-and-drop-layout-editor-for-arranging-placed-components-within-a-2d-panel-canvas-the-canvas-must-respect-the-panel-size-and-store-each-component-s-position-and-size-or-bounding-box-in-the-project",
+      "title": "Implement a drag-and-drop layout editor for arranging placed components within a 2D panel canvas. The canvas must respect the panel size and store each component’s position and size (or bounding box) in the project.",
+      "reqIds": [
+        "REQ-6"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-auto-calculate-electrical-load-summary-and-busbar-sizing-based-on-the-project-s-components-display-calculation-results-in-the-project-editor-and-persist-the-latest-computed-results-with-the-project",
+      "title": "Auto-calculate electrical load summary and busbar sizing based on the project’s components. Display calculation results in the Project Editor and persist the latest computed results with the project.",
+      "reqIds": [
+        "REQ-7"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-generate-a-single-line-diagram-sld-view-derived-from-the-project-data-and-layout-components-the-sld-must-render-on-the-frontend-e-g-svg-canvas-and-be-exportable-as-an-image-embedded-in-pdf-exports",
+      "title": "Generate a single-line diagram (SLD) view derived from the project data and layout/components. The SLD must render on the frontend (e.g., SVG/canvas) and be exportable as an image embedded in PDF exports.",
+      "reqIds": [
+        "REQ-8"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-auto-generate-a-material-list-bom-from-the-project-components-including-component-type-key-specs-quantities-and-unit-cost-extended-cost-fields-provide-a-dedicated-bom-view",
+      "title": "Auto-generate a material list (BOM) from the project components, including component type, key specs, quantities, and unit cost/extended cost fields. Provide a dedicated BOM view.",
+      "reqIds": [
+        "REQ-9"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-a-cost-estimation-system-that-computes-total-project-cost-from-the-bom-and-any-additional-configurable-cost-factors-at-minimum-component-totals-optionally-labor-markup-as-editable-fields-show-a-summary-panel-in-the-project-editor",
+      "title": "Implement a cost estimation system that computes total project cost from the BOM and any additional configurable cost factors (at minimum: component totals; optionally labor/markup as editable fields). Show a summary panel in the Project Editor.",
+      "reqIds": [
+        "REQ-10"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-export-functionality-export-a-project-to-pdf-including-panel-specs-sld-snapshot-bom-and-cost-summary-and-export-bom-cost-data-to-excel-format",
+      "title": "Add export functionality: export a project to PDF (including panel specs, SLD snapshot, BOM, and cost summary) and export BOM/cost data to Excel format.",
+      "reqIds": [
+        "REQ-11"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-an-admin-user-management-page-where-admins-can-view-users-and-assign-roles-admin-staff-role-changes-must-be-stored-in-the-backend-and-enforced-immediately-for-authorization-decisions",
+      "title": "Create an Admin user management page where admins can view users and assign roles (admin/staff). Role changes must be stored in the backend and enforced immediately for authorization decisions.",
+      "reqIds": [
+        "REQ-12"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-a-clean-modern-ui-with-a-dark-industrial-theme-applied-consistently-across-the-app-typography-spacing-surfaces-contrast-and-component-styling",
+      "title": "Implement a clean modern UI with a dark, industrial theme applied consistently across the app (typography, spacing, surfaces, contrast, and component styling).",
+      "reqIds": [
+        "REQ-13"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-update-the-global-ui-theme-to-a-modern-industrial-engineering-style-with-a-dark-grey-background-and-orange-blue-highlights-applied-consistently-across-all-pages-login-projects-project-editor-admin",
+      "title": "Update the global UI theme to a modern industrial engineering style with a dark grey background and orange + blue highlights, applied consistently across all pages (Login, Projects, Project Editor, Admin).",
+      "reqIds": [
+        "REQ-14"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-replace-the-current-top-header-navigation-layout-with-a-left-sidebar-layout-that-matches-the-requested-navigation-items-dashboard-new-project-component-library-reports-settings-keep-login-profile-controls-accessible-in-the-shell",
+      "title": "Replace the current top-header navigation layout with a left sidebar layout that matches the requested navigation items: Dashboard, New Project, Component Library, Reports, Settings; keep login/profile controls accessible in the shell.",
+      "reqIds": [
+        "REQ-15"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-a-dashboard-route-page-that-serves-as-the-main-workspace-screen-and-visually-reflects-an-engineering-cad-dashboard-layout",
+      "title": "Add a Dashboard route/page that serves as the main workspace screen and visually reflects an engineering/CAD dashboard layout.",
+      "reqIds": [
+        "REQ-16"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-the-requested-dashboard-main-screen-layout-central-panel-preview-drag-and-drop-area-right-side-properties-panel-and-a-bottom-auto-calculation-section-include-drag-and-drop-component-placement-functionality-on-this-screen",
+      "title": "Implement the requested Dashboard main-screen layout: central panel preview/drag-and-drop area, right-side properties panel, and a bottom auto-calculation section; include drag-and-drop component placement functionality on this screen.",
+      "reqIds": [
+        "REQ-17"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-placeholder-pages-routes-for-component-library-reports-and-settings-linked-from-the-sidebar-using-consistent-industrial-styling-and-clear-english-coming-soon-content-until-detailed-functionality-is-specified",
+      "title": "Add placeholder pages/routes for Component Library, Reports, and Settings linked from the sidebar, using consistent industrial styling and clear English “Coming soon” content until detailed functionality is specified.",
+      "reqIds": [
+        "REQ-18"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-make-the-sidebar-new-project-item-open-the-existing-new-project-creation-flow-and-upon-successful-creation-navigate-to-the-appropriate-editor-workspace-screen",
+      "title": "Make the sidebar “New Project” item open the existing new-project creation flow and, upon successful creation, navigate to the appropriate editor/workspace screen.",
+      "reqIds": [
+        "REQ-19"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-extend-the-frontend-electrical-calculation-utilities-to-compute-a-complete-panel-load-and-sizing-summary-using-javascript-typescript-logic-including-1-total-load-in-kw-2-conversion-of-load-to-current-in-amperes-a-3-applying-a-25-safety-margin-to-the-computed-current-4-mccb-size-suggestion-5-busbar-size-suggestion-continue-to-use-the-1-25-safety-factor-consistently-and-6-cable-size-suggestion",
+      "title": "Extend the frontend electrical calculation utilities to compute a complete panel load and sizing summary using JavaScript/TypeScript logic, including: (1) total load in kW, (2) conversion of load to current in amperes (A), (3) applying a 25% safety margin to the computed current, (4) MCCB size suggestion, (5) busbar size suggestion (continue to use the 1.25 safety factor consistently), and (6) cable size suggestion.",
+      "reqIds": [
+        "REQ-20"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-update-the-project-editor-calculations-ui-to-display-the-new-computed-outputs-total-load-kw-current-a-safety-margin-current-a-1-25x-suggested-mccb-rating-suggested-busbar-size-and-suggested-cable-size-ensure-all-user-facing-text-is-in-english-and-fits-the-existing-industrial-styling",
+      "title": "Update the Project Editor Calculations UI to display the new computed outputs: total load (kW), current (A), safety-margin current (A @ 1.25x), suggested MCCB rating, suggested busbar size, and suggested cable size. Ensure all user-facing text is in English and fits the existing industrial styling.",
+      "reqIds": [
+        "REQ-21"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-mccb-sizing-suggestion-logic-that-selects-an-appropriate-standard-mccb-rating-based-on-the-safety-margin-current-and-expose-the-selected-rating-in-the-calculation-summary-returned-by-the-calculations-utilities",
+      "title": "Implement MCCB sizing suggestion logic that selects an appropriate standard MCCB rating based on the safety-margin current, and expose the selected rating in the calculation summary returned by the calculations utilities.",
+      "reqIds": [
+        "REQ-22"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-cable-sizing-suggestion-logic-that-selects-a-cable-cross-sectional-area-mm-based-on-the-safety-margin-current-and-expose-the-selected-cable-size-in-the-calculation-summary-returned-by-the-calculations-utilities",
+      "title": "Implement cable sizing suggestion logic that selects a cable cross-sectional area (mm²) based on the safety-margin current, and expose the selected cable size in the calculation summary returned by the calculations utilities.",
+      "reqIds": [
+        "REQ-23"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-a-summary-report-output-derived-from-the-calculated-values-that-can-be-viewed-and-exported-from-the-ui-as-a-downloadable-text-based-report-e-g-txt-or-json-containing-total-load-kw-current-a-safety-margin-factor-safety-margin-current-a-mccb-recommendation-busbar-recommendation-and-cable-recommendation",
+      "title": "Add a “Summary report” output derived from the calculated values that can be viewed and exported from the UI as a downloadable text-based report (e.g., TXT or JSON) containing: total load (kW), current (A), safety margin factor, safety-margin current (A), MCCB recommendation, busbar recommendation, and cable recommendation.",
+      "reqIds": [
+        "REQ-24"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-a-quotation-generation-and-sharing-workflow-for-a-project-that-produces-a-customer-facing-quotation-document-derived-from-the-existing-bom-and-cost-summary-and-make-it-accessible-from-the-project-editor-export-tab",
+      "title": "Add a quotation generation and sharing workflow for a project that produces a customer-facing quotation document derived from the existing BOM and cost summary, and make it accessible from the Project Editor Export tab.",
+      "reqIds": [
+        "REQ-25"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-quotation-export-as-a-downloadable-pdf-file-replacing-the-current-pdf-export-coming-soon-behavior-in-the-export-panel",
+      "title": "Implement quotation export as a downloadable PDF file, replacing the current “PDF export coming soon” behavior in the Export panel.",
+      "reqIds": [
+        "REQ-26"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-a-share-quotation-action-that-shares-the-generated-quotation-pdf-using-browser-supported-sharing-mechanisms-e-g-web-share-api-when-available-and-provides-a-fallback-that-lets-the-user-download-the-pdf-and-or-copy-a-shareable-file-name-message-to-the-clipboard",
+      "title": "Add a “Share Quotation” action that shares the generated quotation PDF using browser-supported sharing mechanisms (e.g., Web Share API when available) and provides a fallback that lets the user download the PDF and/or copy a shareable file name/message to the clipboard.",
+      "reqIds": [
+        "REQ-27"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-a-scope-guard-in-the-ui-and-documentation-within-the-project-to-clarify-that-this-build-produces-a-web-application-on-the-internet-computer-and-does-not-generate-a-native-android-kotlin-app-or-integrate-firebase-while-still-delivering-the-requested-functional-capabilities-project-creation-component-selection-layout-preview-load-calculation-pdf-export-quotation-sharing-within-the-existing-app",
+      "title": "Add a scope guard in the UI and documentation within the project to clarify that this build produces a web application on the Internet Computer and does not generate a native Android (Kotlin) app or integrate Firebase, while still delivering the requested functional capabilities (project creation, component selection, layout preview, load calculation, PDF export, quotation sharing) within the existing app.",
+      "reqIds": [
+        "REQ-29"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-madhavi-electrical-solutions-branding-across-the-app-shell-by-replacing-the-generic-sidebar-brand-area-with-1-a-company-logo-image-and-2-the-company-name-madhavi-electrical-solutions-while-keeping-the-existing-navigation-and-layout-behavior-unchanged",
+      "title": "Add Madhavi Electrical Solutions branding across the app shell by replacing the generic sidebar brand area with (1) a company logo image, and (2) the company name “Madhavi Electrical Solutions”, while keeping the existing navigation and layout behavior unchanged.",
+      "reqIds": [
+        "REQ-30"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-a-client-details-form-in-the-project-editor-that-lets-authenticated-users-view-and-edit-the-project-s-client-details-with-clear-validation-and-save-feedback-and-use-english-labels-throughout",
+      "title": "Add a “Client Details” form in the Project Editor that lets authenticated users view and edit the project’s client details, with clear validation and save feedback, and use English labels throughout.",
+      "reqIds": [
+        "REQ-32"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-gst-calculation-for-quotations-and-exports-allow-a-configurable-gst-rate-per-project-default-to-a-sensible-value-and-display-a-full-tax-breakdown-subtotal-gst-amount-grand-total-in-the-quotation-preview-and-generated-documents",
+      "title": "Implement GST calculation for quotations and exports: allow a configurable GST rate per project (default to a sensible value) and display a full tax breakdown (subtotal, GST amount, grand total) in the quotation preview and generated documents.",
+      "reqIds": [
+        "REQ-33"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-update-the-quotation-preview-and-quotation-export-document-templates-to-be-customer-facing-and-branded-for-madhavi-electrical-solutions-by-including-company-name-company-logo-placement-project-name-client-details-block-and-gst-breakdown",
+      "title": "Update the quotation preview and quotation/export document templates to be customer-facing and branded for Madhavi Electrical Solutions by including: company name, company logo placement, project name, client details block, and GST breakdown.",
+      "reqIds": [
+        "REQ-34"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-a-print-ready-watermark-to-generated-export-documents-quotation-project-document-that-is-suitable-for-printing-subtle-opacity-repeats-or-centered-and-includes-the-text-madhavi-electrical-solutions",
+      "title": "Add a print-ready watermark to generated export documents (quotation/project document) that is suitable for printing (subtle opacity, repeats or centered) and includes the text “Madhavi Electrical Solutions”.",
+      "reqIds": [
+        "REQ-35"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-improve-project-history-presentation-by-enhancing-the-projects-list-history-view-to-clearly-show-key-metadata-for-each-project-created-date-last-modified-date-and-last-quotation-generated-timestamp-when-available-and-allow-sorting-by-most-recently-modified",
+      "title": "Improve “Project history” presentation by enhancing the projects list/history view to clearly show key metadata for each project (created date, last modified date, and last quotation generated timestamp when available), and allow sorting by most recently modified.",
+      "reqIds": [
+        "REQ-36"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-a-new-konva-based-2d-cad-drawing-module-to-the-frontend-that-renders-a-drawable-canvas-stage-layer-with-a-visible-grid-and-supports-creating-and-editing-vector-entities",
+      "title": "Add a new Konva-based 2D CAD drawing module to the frontend that renders a drawable canvas (Stage/Layer) with a visible grid and supports creating and editing vector entities.",
+      "reqIds": [
+        "REQ-37"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-drawing-tools-on-the-konva-canvas-for-line-rectangle-circle-and-arc-including-a-tool-selector-ui-and-consistent-interaction-patterns-click-drag-to-create-click-to-select",
+      "title": "Implement drawing tools on the Konva canvas for: line, rectangle, circle, and arc, including a tool selector UI and consistent interaction patterns (click/drag to create, click to select).",
+      "reqIds": [
+        "REQ-38"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-snap-to-grid-for-entity-creation-and-movement-with-configurable-grid-size-and-a-ui-toggle-to-enable-disable-snapping",
+      "title": "Implement snap-to-grid for entity creation and movement, with configurable grid size and a UI toggle to enable/disable snapping.",
+      "reqIds": [
+        "REQ-39"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-canvas-navigation-features-zoom-in-out-mouse-wheel-ui-controls-and-pan-mouse-drag-with-a-dedicated-pan-mode-or-modifier-key-keeping-pointer-to-world-mapping-correct-for-drawing-operations",
+      "title": "Implement canvas navigation features: zoom in/out (mouse wheel + UI controls) and pan (mouse drag with a dedicated pan mode or modifier key), keeping pointer-to-world mapping correct for drawing operations.",
+      "reqIds": [
+        "REQ-40"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-a-drag-and-drop-electrical-symbols-workflow-into-the-konva-canvas-including-a-small-starter-symbol-palette-at-minimum-a-few-common-schematic-panel-symbols-as-vector-shapes-and-placement-on-drop",
+      "title": "Add a drag-and-drop electrical symbols workflow into the Konva canvas, including a small starter symbol palette (at minimum a few common schematic/panel symbols as vector shapes) and placement on drop.",
+      "reqIds": [
+        "REQ-41"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-a-layer-system-for-the-cad-workspace-create-rename-reorder-toggle-visibility-and-set-an-active-layer-new-entities-are-added-to-the-active-layer",
+      "title": "Implement a layer system for the CAD workspace: create, rename, reorder, toggle visibility, and set an active layer; new entities are added to the active layer.",
+      "reqIds": [
+        "REQ-42"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-a-dimension-measurement-tool-on-the-konva-canvas-to-measure-distances-point-to-point-and-display-measurement-annotations-with-units-respecting-zoom-pan-and-snapping-when-enabled",
+      "title": "Implement a dimension/measurement tool on the Konva canvas to measure distances (point-to-point) and display measurement annotations with units, respecting zoom/pan and snapping when enabled.",
+      "reqIds": [
+        "REQ-43"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-undo-redo-for-cad-operations-create-move-delete-layer-changes-with-keyboard-shortcuts-and-ui-buttons-using-a-history-stack-per-open-project-drawing-session",
+      "title": "Implement undo/redo for CAD operations (create, move, delete, layer changes) with keyboard shortcuts and UI buttons, using a history stack per open project drawing session.",
+      "reqIds": [
+        "REQ-44"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-export-options-for-the-cad-drawing-to-pdf-and-dxf-integrated-into-the-existing-export-area-of-the-app-and-ensure-exports-reflect-layers-visibility-and-current-drawing-contents",
+      "title": "Add export options for the CAD drawing to PDF and DXF, integrated into the existing export area of the app, and ensure exports reflect layers/visibility and current drawing contents.",
+      "reqIds": [
+        "REQ-45"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-persist-cad-drawing-data-entities-layers-settings-like-grid-size-and-snapping-default-per-project-in-the-motoko-backend-with-access-control-consistent-with-existing-project-authorization-rules-and-load-it-when-opening-a-project",
+      "title": "Persist CAD drawing data (entities, layers, settings like grid size and snapping default) per project in the Motoko backend with access control consistent with existing project authorization rules, and load it when opening a project.",
+      "reqIds": [
+        "REQ-46"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-ensure-the-cad-workspace-ui-matches-the-existing-industrial-dark-theme-dark-surfaces-high-contrast-controls-consistent-typography-and-meets-smooth-performance-expectations-for-a-starter-avoid-unnecessary-re-renders-during-pointer-move-and-keep-interaction-responsive",
+      "title": "Ensure the CAD workspace UI matches the existing industrial dark theme (dark surfaces, high-contrast controls, consistent typography) and meets smooth performance expectations for a starter (avoid unnecessary re-renders during pointer move, and keep interaction responsive).",
+      "reqIds": [
+        "REQ-47"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-cad-editing-tool-modes-for-move-copy-rotate-and-delete-in-the-cad-workspace-alongside-the-existing-line-rectangle-and-circle-tools-using-clear-english-labels-in-the-ui",
+      "title": "Add CAD editing tool modes for MOVE, COPY, ROTATE, and DELETE in the CAD workspace, alongside the existing LINE, RECTANGLE, and CIRCLE tools, using clear English labels in the UI.",
+      "reqIds": [
+        "REQ-48"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-the-move-tool-interaction-when-move-is-active-and-an-entity-is-selected-dragging-on-the-canvas-repositions-the-selected-entity-line-rectangle-circle-in-world-coordinates-respecting-snap-to-grid-when-enabled",
+      "title": "Implement the MOVE tool interaction: when MOVE is active and an entity is selected, dragging on the canvas repositions the selected entity (line/rectangle/circle) in world coordinates, respecting snap-to-grid when enabled.",
+      "reqIds": [
+        "REQ-49"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-the-copy-tool-interaction-when-copy-is-active-and-an-entity-is-selected-the-user-can-place-a-duplicated-copy-by-clicking-a-destination-point-or-by-click-drag-with-the-copy-offset-so-it-is-visibly-separate-from-the-original-copying-respects-snap-to-grid-when-enabled",
+      "title": "Implement the COPY tool interaction: when COPY is active and an entity is selected, the user can place a duplicated copy by clicking a destination point (or by click-drag), with the copy offset so it is visibly separate from the original; copying respects snap-to-grid when enabled.",
+      "reqIds": [
+        "REQ-50"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-the-rotate-tool-interaction-for-basic-entities-line-rectangle-circle-when-rotate-is-active-and-an-entity-is-selected-the-user-can-rotate-the-entity-around-its-own-center-by-a-fixed-increment-e-g-15-or-90-via-click-or-keyboard-shortcut-with-the-ui-indicating-the-applied-rotation-amount-in-english",
+      "title": "Implement the ROTATE tool interaction for basic entities (line/rectangle/circle): when ROTATE is active and an entity is selected, the user can rotate the entity around its own center by a fixed increment (e.g., 15° or 90°) via click or keyboard shortcut, with the UI indicating the applied rotation amount in English.",
+      "reqIds": [
+        "REQ-51"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-the-delete-tool-interaction-when-delete-is-active-and-an-entity-is-selected-a-click-or-confirmation-action-deletes-the-selected-entity-also-support-deleting-via-the-keyboard-delete-backspace-key-while-an-entity-is-selected-regardless-of-current-tool-using-english-messaging-for-any-confirmations",
+      "title": "Implement the DELETE tool interaction: when DELETE is active and an entity is selected, a click (or confirmation action) deletes the selected entity; also support deleting via the keyboard Delete/Backspace key while an entity is selected (regardless of current tool), using English messaging for any confirmations.",
+      "reqIds": [
+        "REQ-52"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-ensure-cad-edit-operations-move-copy-rotate-delete-correctly-update-the-project-cad-drawing-state-so-that-the-existing-autosave-flow-in-projecteditorpage-persists-changes-and-reloading-the-project-restores-the-edited-geometry-for-line-rectangle-circle-entities",
+      "title": "Ensure CAD edit operations (move/copy/rotate/delete) correctly update the project CAD drawing state so that the existing autosave flow in ProjectEditorPage persists changes and reloading the project restores the edited geometry for line/rectangle/circle entities.",
+      "reqIds": [
+        "REQ-53"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-a-bottom-command-bar-to-the-cad-workspace-cadworkspace-with-a-single-text-input-labeled-command-that-accepts-autocad-style-commands-and-sets-the-current-cad-tool-mode-accordingly",
+      "title": "Add a bottom Command Bar to the CAD workspace (CadWorkspace) with a single text input labeled \"Command\" that accepts AutoCAD-style commands and sets the current CAD tool mode accordingly.",
+      "reqIds": [
+        "REQ-54"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-command-history-for-the-cad-command-bar-so-users-can-view-and-recall-previous-commands",
+      "title": "Implement Command History for the CAD Command Bar so users can view and recall previous commands.",
+      "reqIds": [
+        "REQ-55"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-esc-to-cancel-behavior-in-the-cad-workspace-that-cancels-the-current-active-cad-operation-drawing-preview-move-copy-interaction-etc-and-returns-to-an-idle-state-without-creating-modifying-entities",
+      "title": "Add ESC-to-cancel behavior in the CAD workspace that cancels the current active CAD operation (drawing preview, move/copy interaction, etc.) and returns to an idle state without creating/modifying entities.",
+      "reqIds": [
+        "REQ-56"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-show-dynamic-cursor-coordinates-world-x-y-in-the-cad-workspace-that-update-live-as-the-user-moves-the-mouse-over-the-canvas-respecting-pan-zoom-and-snapping-settings",
+      "title": "Show dynamic cursor coordinates (world X/Y) in the CAD workspace that update live as the user moves the mouse over the canvas, respecting pan/zoom and snapping settings.",
+      "reqIds": [
+        "REQ-57"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-a-distance-numeric-input-system-for-the-line-command-so-that-after-selecting-a-start-point-the-user-can-enter-length-and-angle-to-complete-the-line-precisely-e-g-length-500-angle-90-using-the-command-bar",
+      "title": "Implement a distance/numeric input system for the LINE command so that after selecting a start point, the user can enter length and angle to complete the line precisely (e.g., Length=500, Angle=90) using the Command Bar.",
+      "reqIds": [
+        "REQ-58"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-update-cad-workspace-keyboard-shortcut-handling-to-match-the-requested-autocad-style-shortcuts-without-conflicting-with-existing-tool-shortcuts-l-activates-line-c-activates-circle-m-activates-move-ro-activates-rotate-and-co-activates-copy",
+      "title": "Update CAD workspace keyboard shortcut handling to match the requested AutoCAD-style shortcuts without conflicting with existing tool shortcuts: L activates LINE, C activates CIRCLE, M activates MOVE, RO activates ROTATE, and CO activates COPY.",
+      "reqIds": [
+        "REQ-59"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-ensure-the-bottom-command-input-bar-supports-the-full-required-command-set-line-rectangle-circle-move-copy-rotate-delete-and-that-each-command-reliably-switches-the-cad-tool-mode-when-submitted",
+      "title": "Ensure the bottom command input bar supports the full required command set (LINE, RECTANGLE, CIRCLE, MOVE, COPY, ROTATE, DELETE) and that each command reliably switches the CAD tool mode when submitted.",
+      "reqIds": [
+        "REQ-60"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-preserve-and-validate-esc-to-cancel-behavior-across-the-cad-workspace-so-that-pressing-esc-cancels-the-current-active-drawing-edit-operation-and-returns-to-an-idle-state-without-modifying-entities",
+      "title": "Preserve and validate ESC-to-cancel behavior across the CAD workspace so that pressing ESC cancels the current active drawing/edit operation and returns to an idle state without modifying entities.",
+      "reqIds": [
+        "REQ-61"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-preserve-and-validate-command-history-in-the-command-bar-including-a-visible-recent-history-list-and-keyboard-navigation-to-recall-previous-commands",
+      "title": "Preserve and validate Command History in the command bar, including a visible recent history list and keyboard navigation to recall previous commands.",
+      "reqIds": [
+        "REQ-62"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-preserve-and-validate-dynamic-cursor-coordinate-display-in-the-cad-workspace-that-updates-live-as-the-user-moves-over-the-canvas-and-reflects-world-coordinates-under-current-pan-zoom-and-snapping-when-enabled",
+      "title": "Preserve and validate dynamic cursor coordinate display in the CAD workspace that updates live as the user moves over the canvas and reflects world coordinates under current pan/zoom (and snapping when enabled).",
+      "reqIds": [
+        "REQ-63"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-ensure-the-autocad-style-command-bar-and-shortcut-interactions-maintain-a-professional-industrial-ui-and-smooth-performance-avoiding-unnecessary-re-renders-during-pointer-move-and-keyboard-input",
+      "title": "Ensure the AutoCAD-style command bar and shortcut interactions maintain a professional industrial UI and smooth performance, avoiding unnecessary re-renders during pointer move and keyboard input.",
+      "reqIds": [
+        "REQ-64"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "Project management: create and manage new electrical panel design projects",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-2",
+      "summary": "Panel specification: set panel dimensions (height, width, depth) per project",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-3",
+      "summary": "Component library: add/select components (MCCB, MCB, Contactor, Relay, Busbar)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-4",
+      "summary": "Drag-and-drop layout editor for arranging components within the panel",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-5",
+      "summary": "Electrical calculations: auto-calculate load and busbar sizing",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-6",
+      "summary": "Single line diagram generation from project design data",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-7",
+      "summary": "Export functionality: export project outputs to PDF and Excel",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-8",
+      "summary": "Auto-generate material/BOM list from placed components",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-9",
+      "summary": "Cost estimation system based on materials/components",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-10",
+      "summary": "Authentication and roles: login system for admin and staff",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-11",
+      "summary": "Data persistence: save/load projects in MongoDB database",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-12",
+      "summary": "UI/UX: clean modern dark industrial theme interface",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-13",
+      "summary": "Project scaffolding: generate complete folder structure and starter code for React + Node.js + MongoDB",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-17",
+      "summary": "Create backend data models and persistence (in Motoko stable memory) for: users (principal, role), projects (id, name, timestamps, owner/createdBy), panel specification (height, width, depth with units), placed components, calculation outputs, material list, and cost estimate. Provide CRUD APIs to create, read, update, and list projects (with appropriate access control).",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-18",
+      "summary": "Design/implement a modern industrial (AutoCAD-inspired) dashboard layout: dark grey theme with orange/blue highlights; sidebar nav (Dashboard, New Project, Component Library, Reports, Settings); main workspace with panel preview + drag/drop area, right properties panel, and bottom auto-calculation section.",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-19",
+      "summary": "Implement JavaScript-based electrical calculation logic: total load (kW), convert to current (A), apply 25% safety margin, suggest MCCB/busbar/cable sizes, and generate a summary report",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-20",
+      "summary": "Android app implementation using Kotlin and Material Design UI",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-21",
+      "summary": "Use Firebase database for saving/loading projects and related data in the Android app",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-22",
+      "summary": "Quotation sharing feature (generate/share quotation from project, likely via PDF/export)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-26",
+      "summary": "Add minimal backend support to persist quotation metadata for each project (e.g., last generated timestamp and optional quotation reference fields) so that the UI can display when a quotation was last generated.",
+      "reqIds": [
+        "REQ-28"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-27",
+      "summary": "Branding: add Madhavi Electrical Solutions branding with a company logo area across the app and quotation/PDF outputs",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-28",
+      "summary": "Quotation: auto-generate quotation including company name (Madhavi Electrical Solutions) and support client details input",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-29",
+      "summary": "Tax: add GST calculation support and include GST breakdown in quotations/PDF exports",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-30",
+      "summary": "Client details form: capture and store client/customer details per project for use in quotations and exports",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-31",
+      "summary": "Project history: maintain and display project history (list of past projects with key metadata)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-32",
+      "summary": "Print-ready PDF: generate print-ready PDFs with watermark (e.g., Madhavi Electrical Solutions) for quotation/output documents",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-34",
+      "summary": "Introduce a per-project “Client Details” data model (customer/company contact information) that can be created/updated and retrieved, and persist it in the backend with the same authorization rules as the project (admin can access all projects; staff can access only their own).",
+      "reqIds": [
+        "REQ-31"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-35",
+      "summary": "AutoCAD-like 2D drawing workspace using React + Konva.js (industrial dark theme, smooth performance)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-36",
+      "summary": "Drawing tools: line, rectangle, circle, arc on 2D canvas",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-37",
+      "summary": "Canvas navigation: snap-to-grid, zoom, and pan",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-38",
+      "summary": "Drag-and-drop electrical symbols onto the drawing canvas",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-39",
+      "summary": "Layer system for organizing drawing entities/symbols",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-40",
+      "summary": "Dimension/measurement tool for distances and sizes on canvas",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-41",
+      "summary": "Undo/Redo support for drawing operations",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-42",
+      "summary": "Export drawings to PDF and DXF formats",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-43",
+      "summary": "Generate complete starter code for the React + Konva.js CAD/drawing module",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-44",
+      "summary": "CAD editing tools: MOVE tool to reposition selected entities/symbols on the Konva canvas",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-45",
+      "summary": "CAD editing tools: COPY tool to duplicate selected entities/symbols on the Konva canvas",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-46",
+      "summary": "CAD editing tools: ROTATE tool to rotate selected entities/symbols on the Konva canvas",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-47",
+      "summary": "CAD editing tools: DELETE tool to remove selected entities/symbols from the Konva canvas",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-48",
+      "summary": "Add a CAD Command Bar with command history (previous commands log + recall) integrated into the Konva CAD workspace",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-49",
+      "summary": "Add ESC-to-cancel behavior for active CAD commands/tools (cancel current operation and return to idle/select state)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-50",
+      "summary": "Add keyboard shortcuts for Undo/Redo in CAD workspace (Ctrl+Z undo, Ctrl+Y redo) aligned with the existing undo/redo history stack",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-51",
+      "summary": "Show dynamic cursor coordinates in the CAD workspace (live X/Y display that respects pan/zoom world coordinates)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-52",
+      "summary": "Add a distance/numeric input system for CAD commands (e.g., after selecting start point, allow entering length and angle for LINE)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-53",
+      "summary": "Add keyboard shortcuts to activate CAD command/tool modes (e.g., L=LINE, C=CIRCLE, M=MOVE, RO=ROTATE, CO=COPY) in the React + Konva.js AutoCAD-style command system.",
+      "reqIds": [],
+      "status": "pending"
+    }
+  ],
+  "gameProjectType": "none",
+  "projectName": "Electrical Panel Design Software",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}
